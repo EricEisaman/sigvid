@@ -37,12 +37,13 @@ import {
 } from 'lucide-react'
 import { useDebugStore } from '@/features/editor/stores/debug-store'
 import {
+  importFixtureProjectService,
   importJsonExportService,
   importJsonImportService,
   importTestFixtures,
   type FixtureType,
 } from '@/features/editor/deps/project-bundle'
-import { createProject, getDBStats } from '@/infrastructure/storage'
+import { getDBStats } from '@/infrastructure/storage'
 
 const logger = createLogger('DebugPanel')
 
@@ -72,7 +73,7 @@ export function ProjectDebugPanel({ projectId }: ProjectDebugPanelProps) {
     type: 'idle' | 'loading' | 'success' | 'error'
     message?: string
   }>({ type: 'idle' })
-  const [selectedFixture, setSelectedFixture] = useState<FixtureType>('multi-track')
+  const [selectedFixture, setSelectedFixture] = useState<FixtureType>('complex')
   const [availableFixtures, setAvailableFixtures] = useState<
     Array<{ type: FixtureType; name: string; description: string }>
   >([])
@@ -219,10 +220,8 @@ export function ProjectDebugPanel({ projectId }: ProjectDebugPanelProps) {
   }, [])
 
   const handleGenerateFixture = useCallback(async () => {
-    const { generateFixture } = await importTestFixtures()
-
-    const { project } = generateFixture(selectedFixture)
-    await createProject(project)
+    const { createFixtureProject } = await importFixtureProjectService()
+    const project = await createFixtureProject(selectedFixture)
 
     // Navigate to the new project
     window.location.href = `/editor/${project.id}`
@@ -521,8 +520,12 @@ export function ProjectDebugPanel({ projectId }: ProjectDebugPanelProps) {
                     size="sm"
                     className="flex-1 h-7 text-xs gap-1"
                     onClick={() => runAction(handleGenerateFixture, 'Fixture created')}
-                    disabled={status.type === 'loading'}
-                    title="Create fixture project and open in editor"
+                    disabled={status.type === 'loading' || selectedFixture !== 'complex'}
+                    title={
+                      selectedFixture === 'complex'
+                        ? 'Create fixture project and open in editor'
+                        : 'Only the complex fixture can be created as a project with generated media'
+                    }
                   >
                     <Play className="h-3 w-3" />
                     Create

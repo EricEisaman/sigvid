@@ -41,7 +41,6 @@ import {
   getAllMedia,
   getProjectMediaIds,
   getDBStats,
-  createProject,
   sweepWorkspaceOrphans,
   type OrphanSweepOptions,
   type OrphanSweepReport,
@@ -297,10 +296,9 @@ function createDebugAPI(): ProjectDebugAPI {
     },
 
     createFixtureProject: async (type, options) => {
-      const { generateFixture } = await import('@/features/project-bundle/services/test-fixtures')
-      const { project } = generateFixture(type, options)
-      await createProject(project)
-      return project
+      const { createFixtureProject } =
+        await import('@/features/project-bundle/services/fixture-project-service')
+      return createFixtureProject(type, options)
     },
 
     listFixtures: async () => {

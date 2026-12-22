@@ -8,6 +8,8 @@ export type { FixtureType } from '@/features/project-bundle/services/test-fixtur
 export const importBundleExportDialog = () =>
   import('@/features/project-bundle/components/bundle-export-dialog')
 export const importTestFixtures = () => import('@/features/project-bundle/services/test-fixtures')
+export const importFixtureProjectService = () =>
+  import('@/features/project-bundle/services/fixture-project-service')
 export const importJsonExportService = () =>
   import('@/features/project-bundle/services/json-export-service')
 export const importJsonImportService = () =>

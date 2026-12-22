@@ -119,6 +119,7 @@ function createTrack(index: number, name?: string): ProjectTimeline['tracks'][0]
   return {
     id: generateId('track'),
     name: name || `Track ${index + 1}`,
+    kind: /audio|music|voice|guide/i.test(name ?? '') ? 'audio' : 'video',
     height: 80,
     locked: false,
     visible: true,
@@ -149,7 +150,7 @@ function createVideoItem(
     sourceDuration: duration * 2, // Source is longer than clip
     sourceWidth: 1920,
     sourceHeight: 1080,
-    volume: 1,
+    volume: 0,
     speed: 1,
     transform: {
       x: 0,
@@ -180,9 +181,9 @@ function createAudioItem(
     sourceStart: 0,
     sourceEnd: duration,
     sourceDuration: duration * 2,
-    volume: 1,
-    audioFadeIn: 15,
-    audioFadeOut: 15,
+    volume: 0,
+    audioFadeIn: 0.5,
+    audioFadeOut: 0.5,
   }
 }
 
@@ -233,8 +234,8 @@ function createTextItem(
     fontFamily: 'Inter',
     color: '#ffffff',
     transform: {
-      x: 960,
-      y: 540,
+      x: 0,
+      y: 0,
       width: 800,
       height: 100,
       rotation: 0,
@@ -258,12 +259,13 @@ function createShapeItem(
     type: 'shape',
     originId: generateId('origin'),
     shapeType,
-    fillColor: SAMPLE_COLORS[Math.floor(Math.random() * SAMPLE_COLORS.length)],
+    fillColor:
+      shapeType === 'rectangle' ? '#2bb3e6' : shapeType === 'circle' ? '#a78bfa' : '#f59e0b',
     strokeColor: '#ffffff',
     strokeWidth: 2,
     transform: {
-      x: 960,
-      y: 540,
+      x: 0,
+      y: 0,
       width: 200,
       height: 200,
       rotation: 0,
@@ -503,10 +505,10 @@ function generateWithKeyframesProject(options: FixtureOptions = {}): Project {
     keyframes: [
       // Image: animate position and opacity
       createKeyframes(imageItem.id, 'x', [
-        { frame: 0, value: -200 },
-        { frame: 30, value: 960 },
-        { frame: duration - 30, value: 960 },
-        { frame: duration, value: 2120 },
+        { frame: 0, value: -1160 },
+        { frame: 30, value: 0 },
+        { frame: duration - 30, value: 0 },
+        { frame: duration, value: 1160 },
       ]),
       createKeyframes(imageItem.id, 'opacity', [
         { frame: 0, value: 0 },
@@ -534,10 +536,10 @@ function generateComplexProject(options: FixtureOptions = {}): Project {
 
   const tracks = [
     createTrack(0, 'Main Video'),
-    createTrack(1, 'B-Roll'),
+    createTrack(1, 'Overlay Video'),
     createTrack(2, 'Graphics'),
     createTrack(3, 'Music'),
-    createTrack(4, 'Voice Over'),
+    createTrack(4, 'Guide Audio'),
   ]
 
   const items: ProjectTimeline['items'] = []
@@ -545,18 +547,18 @@ function generateComplexProject(options: FixtureOptions = {}): Project {
   const keyframes: NonNullable<ProjectTimeline['keyframes']> = []
 
   // Main video track with transitions
-  const mainClip1 = createVideoItem(tracks[0]!.id, 0, duration, 'Interview A')
+  const mainClip1 = createVideoItem(tracks[0]!.id, 0, duration, 'Generated Motion A')
   const mainClip2 = createVideoItem(
     tracks[0]!.id,
     duration - transitionDuration,
     duration,
-    'Interview B',
+    'Generated Motion B',
   )
   const mainClip3 = createVideoItem(
     tracks[0]!.id,
     (duration - transitionDuration) * 2,
     duration,
-    'Interview C',
+    'Generated Motion C',
   )
   items.push(mainClip1, mainClip2, mainClip3)
   transitions.push(
@@ -565,15 +567,15 @@ function generateComplexProject(options: FixtureOptions = {}): Project {
   )
 
   // B-Roll track
-  items.push(createVideoItem(tracks[1]!.id, 30, 60, 'B-Roll 1'))
-  items.push(createVideoItem(tracks[1]!.id, duration + 15, 45, 'B-Roll 2'))
-  items.push(createImageItem(tracks[1]!.id, duration * 2, 60, 'Photo Insert'))
+  items.push(createVideoItem(tracks[1]!.id, 30, 60, 'Generated Overlay Motion 1'))
+  items.push(createVideoItem(tracks[1]!.id, duration + 15, 45, 'Generated Overlay Motion 2'))
+  items.push(createImageItem(tracks[1]!.id, duration * 2, 60, 'Generated Still Insert'))
 
   // Graphics track
-  const titleText = createTextItem(tracks[2]!.id, 0, 90, 'Documentary Title')
-  const lowerThird = createTextItem(tracks[2]!.id, 45, 75, 'John Smith - Director')
+  const titleText = createTextItem(tracks[2]!.id, 0, 90, 'SigVid Demo')
+  const lowerThird = createTextItem(tracks[2]!.id, 45, 75, 'Generated media, real timeline')
   items.push(titleText, lowerThird)
-  items.push(createShapeItem(tracks[2]!.id, duration * 2 + 30, 60, 'rectangle'))
+  items.push(createShapeItem(tracks[2]!.id, duration * 2, 60, 'rectangle'))
 
   // Keyframes for title
   keyframes.push(
@@ -584,34 +586,39 @@ function generateComplexProject(options: FixtureOptions = {}): Project {
       { frame: 90, value: 0 },
     ]),
     createKeyframes(titleText.id, 'y', [
-      { frame: 0, value: 600 },
-      { frame: 15, value: 540 },
+      { frame: 0, value: -270 },
+      { frame: 15, value: -330 },
     ]),
   )
 
   // Music track
   items.push(
-    createAudioItem(tracks[3]!.id, 0, duration * 3 - transitionDuration * 2, 'Background Score'),
+    createAudioItem(
+      tracks[3]!.id,
+      0,
+      duration * 3 - transitionDuration * 2,
+      'Generated Synth Score',
+    ),
   )
 
   // Voice over track
-  items.push(createAudioItem(tracks[4]!.id, 60, duration - 30, 'VO Take 1'))
-  items.push(createAudioItem(tracks[4]!.id, duration + 45, duration - 60, 'VO Take 2'))
+  items.push(createAudioItem(tracks[4]!.id, 60, duration - 30, 'Generated Guide Tone 1'))
+  items.push(createAudioItem(tracks[4]!.id, duration + 45, duration - 60, 'Generated Guide Tone 2'))
 
   project.timeline = {
     tracks,
     items,
     transitions,
     keyframes,
-    currentFrame: 0,
+    currentFrame: 60,
     zoomLevel: 0.8,
     scrollPosition: 0,
     inPoint: 30,
     outPoint: duration * 3 - transitionDuration * 2 - 30,
     markers: [
       createMarker(0, 'Intro', '#22c55e'),
-      createMarker(duration - transitionDuration, 'Act 1', '#3b82f6'),
-      createMarker((duration - transitionDuration) * 2, 'Act 2', '#8b5cf6'),
+      createMarker(duration - transitionDuration, 'Motion B', '#3b82f6'),
+      createMarker((duration - transitionDuration) * 2, 'Motion C', '#8b5cf6'),
       createMarker(duration * 3 - transitionDuration * 2 - 60, 'Outro', '#ef4444'),
     ],
   }
