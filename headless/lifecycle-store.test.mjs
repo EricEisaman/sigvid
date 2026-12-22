@@ -17,7 +17,7 @@ import {
   stageLocalMedia,
 } from './lib/lifecycle-store.mjs'
 
-const tempWorkspace = () => fs.mkdtempSync(path.join(os.tmpdir(), 'freecut-lifecycle-'))
+const tempWorkspace = () => fs.mkdtempSync(path.join(os.tmpdir(), 'sigvid-lifecycle-'))
 const project = (id = 'p1') => ({
   id,
   name: 'One',
@@ -136,7 +136,7 @@ test('exclusive writer lock refuses a second writer', async (t) => {
 test('writer lock automatically recovers an old lock with a confirmed-dead local PID', async (t) => {
   const root = tempWorkspace()
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
-  const lockDir = path.join(root, '.freecut-headless')
+  const lockDir = path.join(root, '.sigvid-headless')
   fs.mkdirSync(lockDir, { recursive: true })
   fs.writeFileSync(
     path.join(lockDir, 'writer.lock'),

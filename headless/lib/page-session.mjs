@@ -28,7 +28,7 @@ export async function withHarnessPage(options, operation) {
       }
     })
     await page.goto(harnessUrl, { waitUntil: 'load', timeout: 60_000 })
-    await page.waitForFunction(() => Boolean(window.freecut?.ready), { timeout: 30_000 })
+    await page.waitForFunction(() => Boolean(window.sigvid?.ready), { timeout: 30_000 })
     return await operation(page)
   } finally {
     await browser.close().catch(() => {})
@@ -74,11 +74,11 @@ export class PageSession {
     try {
       const page = await context.newPage()
       page.on('pageerror', this.onPageError)
-      await page.exposeBinding('__freecutProgress', (_source, progress) =>
+      await page.exposeBinding('__sigvidProgress', (_source, progress) =>
         this.onProgress(progress),
       )
       await page.goto(this.harnessUrl, { waitUntil: 'load', timeout: 60_000 })
-      await page.waitForFunction(() => Boolean(window.freecut?.ready), { timeout: 30_000 })
+      await page.waitForFunction(() => Boolean(window.sigvid?.ready), { timeout: 30_000 })
       this.#context = context
       this.#page = page
       return page

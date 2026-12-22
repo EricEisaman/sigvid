@@ -71,10 +71,10 @@ tmp-workspace/
 
 .vercel
 
-# FreeCut workspace artifacts, if the repo folder itself is picked as a
+# SigVid workspace artifacts, if the repo folder itself is picked as a
 # workspace. Leading slash anchors to repo root so nested app code paths
 # (src/features/projects/, etc.) are not affected.
-/.freecut-workspace.json
+/.sigvid-workspace.json
 /index.json
 /projects/
 /media/
@@ -96,7 +96,7 @@ ds-bundle/
 .design-sync/.cache/
 .design-sync/learnings/
 .design-sync/node_modules
-.design-sync/freecut-tailwind.css
+.design-sync/sigvid-tailwind.css
 
 artifacts/
 .playwright-cli/

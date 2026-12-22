@@ -1,8 +1,8 @@
 import { createBrowserOnnxTtsRuntime } from './browser_onnx_runtime.js';
 
-const HOST_SOURCE = 'freecut-moss-tts-host';
-const CLIENT_SOURCE = 'freecut-moss-tts-client';
-const MODEL_STORE_KEY = 'freecut-moss-tts';
+const HOST_SOURCE = 'sigvid-moss-tts-host';
+const CLIENT_SOURCE = 'sigvid-moss-tts-client';
+const MODEL_STORE_KEY = 'sigvid-moss-tts';
 
 let runtime = null;
 let operationChain = Promise.resolve();

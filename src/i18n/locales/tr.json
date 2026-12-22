@@ -5,8 +5,8 @@
     "reloadWithoutSaving": "Kaydetmeden Yeniden Yükle",
     "dockPanel": "Paneli sabitle",
     "installPrompt": {
-      "label": "FreeCut’ı yükle",
-      "title": "FreeCut’ı yükle",
+      "label": "SigVid’ı yükle",
+      "title": "SigVid’ı yükle",
       "description": "Masaüstünden veya ana ekrandan aç.",
       "install": "Yükle",
       "notNow": "Şimdi değil",
@@ -53,7 +53,6 @@
     "keyboardShortcuts": "Klavye Kısayolları",
     "keyboardShortcutsAria": "Klavye kısayolları",
     "viewOnGitHub": "GitHub'da Görüntüle",
-    "joinDiscord": "Discord'a Katıl",
     "debugPanel": "Hata Ayıklama Paneli",
     "debugPanelAria": "Hata ayıklama paneli",
     "save": "Kaydet",

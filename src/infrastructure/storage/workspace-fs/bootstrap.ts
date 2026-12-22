@@ -6,6 +6,7 @@
 import { createLogger } from '@/shared/logging/logger'
 import {
   CONTENT_DIR,
+  LEGACY_MARKER_FILENAME,
   MARKER_FILENAME,
   MEDIA_DIR,
   PROJECTS_DIR,
@@ -181,8 +182,8 @@ export async function bootstrapWorkspace(root: FileSystemDirectoryHandle): Promi
   }
 
   // Marker: write on first bootstrap so we can detect "this is a real
-  // FreeCut workspace" and attach a schema version for future migrations.
-  if (!(await exists(root, [MARKER_FILENAME]))) {
+  // SigVid workspace" and attach a schema version for future migrations.
+  if (!(await exists(root, [MARKER_FILENAME])) && !(await exists(root, [LEGACY_MARKER_FILENAME]))) {
     const marker: WorkspaceMarker = {
       schemaVersion: WORKSPACE_SCHEMA_VERSION,
       createdAt: Date.now(),

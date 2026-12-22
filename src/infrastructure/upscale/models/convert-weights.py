@@ -138,7 +138,7 @@ def build(weights_path, out_path):
         [helper.make_tensor_value_info('output', TensorProto.FLOAT, ['batch', 3, 'height2', 'width2'])], inits)
     m = helper.make_model(g, opset_imports=[helper.make_opsetid('', 17)])
     m.ir_version = 9
-    m.producer_name = 'freecut-anime4k-convert'
+    m.producer_name = 'sigvid-anime4k-convert'
     onnx.checker.check_model(m, full_check=True)
     assert_webgpu_bindable(m)
     onnx.save(m, out_path)

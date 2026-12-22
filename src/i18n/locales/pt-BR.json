@@ -5,8 +5,8 @@
     "reloadWithoutSaving": "Recarregar sem salvar",
     "dockPanel": "Encaixar painel",
     "installPrompt": {
-      "label": "Instalar FreeCut",
-      "title": "Instalar FreeCut",
+      "label": "Instalar SigVid",
+      "title": "Instalar SigVid",
       "description": "Abra pelo desktop ou pela tela inicial.",
       "install": "Instalar",
       "notNow": "Agora não",
@@ -53,7 +53,6 @@
     "keyboardShortcuts": "Atalhos de teclado",
     "keyboardShortcutsAria": "Atalhos de teclado",
     "viewOnGitHub": "Ver no GitHub",
-    "joinDiscord": "Entrar no Discord",
     "debugPanel": "Painel de depuração",
     "debugPanelAria": "Painel de depuração",
     "save": "Salvar",

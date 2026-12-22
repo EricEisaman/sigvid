@@ -23,7 +23,13 @@ import {
   writeJsonAtomic,
   WorkspaceFileCorruptError,
 } from './fs-primitives'
-import { PROJECTS_DIR, projectDir, projectJsonPath, projectTrashedMarkerPath } from './paths'
+import {
+  PROJECTS_DIR,
+  legacyProjectTrashedMarkerPath,
+  projectDir,
+  projectJsonPath,
+  projectTrashedMarkerPath,
+} from './paths'
 import { describeStorageEnvironment } from './storage-environment'
 import {
   readWorkspaceIndex,
@@ -82,7 +88,10 @@ async function restoreRootFolderHandle(serialized: SerializedProject): Promise<P
 }
 
 async function isTrashed(root: FileSystemDirectoryHandle, id: string): Promise<boolean> {
-  return exists(root, projectTrashedMarkerPath(id))
+  return (
+    (await exists(root, projectTrashedMarkerPath(id))) ||
+    exists(root, legacyProjectTrashedMarkerPath(id))
+  )
 }
 
 async function rebuildIndex(root: FileSystemDirectoryHandle): Promise<WorkspaceIndexEntry[]> {

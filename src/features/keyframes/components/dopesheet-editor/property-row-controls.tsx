@@ -122,7 +122,7 @@ export function PropertyRowCurveButton({
       className={cn(
         MINI_ICON_BUTTON_CLASS,
         'self-center text-muted-foreground hover:text-foreground',
-        curveVisible ? 'text-orange-500 hover:text-orange-400' : 'opacity-30 hover:opacity-60',
+        curveVisible ? 'text-sky-500 hover:text-sky-400' : 'opacity-30 hover:opacity-60',
       )}
       onClick={(event) => {
         event.stopPropagation()
@@ -350,7 +350,7 @@ export function PropertyRowLinkButton({
           size="sm"
           className={cn(
             MINI_ICON_BUTTON_CLASS,
-            'self-center text-orange-400 hover:bg-orange-500/10 hover:text-orange-300',
+            'self-center text-sky-400 hover:bg-sky-500/10 hover:text-sky-300',
           )}
           onPointerDown={(event) => {
             event.stopPropagation()
@@ -420,7 +420,7 @@ export function PropertyRowAxisConstraintButton({
       className={cn(
         MINI_ICON_BUTTON_CLASS,
         'ml-0.5 self-center text-muted-foreground hover:text-foreground',
-        axisConstraint.constrained && 'text-orange-400 hover:text-orange-300',
+        axisConstraint.constrained && 'text-sky-400 hover:text-sky-300',
       )}
       onClick={(event) => {
         event.stopPropagation()
@@ -636,7 +636,7 @@ export function PropertyRowValueInput({
         '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
         isColor ? 'w-[68px]' : spacious ? 'w-[80px]' : 'w-[44px]',
         !isColor && 'cursor-ew-resize select-none',
-        hasPropertyLink && 'text-orange-400',
+        hasPropertyLink && 'text-sky-400',
       )}
       disabled={
         disabled ||

@@ -55,8 +55,8 @@ const GraphCurve = memo(function GraphCurve({
     return points.join(' ')
   }, [startPoint, endPoint, easingConfig])
 
-  // Always use orange for curves (blue glow added when selected)
-  const color = strokeColor || '#f97316'
+  // Always use cyan for curves (glow added when selected)
+  const color = strokeColor || '#2bb3e6'
 
   return (
     <g className="graph-curve" style={{ pointerEvents: 'none' }}>
@@ -381,7 +381,7 @@ export const GraphPlayhead = memo(function GraphPlayhead({
       )}
       {visuals === 'visible' && (
         <>
-          {/* Playhead line — orange, matching the dopesheet body line and the
+          {/* Playhead line — cyan, matching the dopesheet body line and the
               main timeline playhead; the flag handle is rendered once in the
               shared ruler. */}
           <line

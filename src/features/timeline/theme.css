@@ -41,8 +41,8 @@
   --color-timeline-marker: oklch(0.65 0.2 250); /* Blue - timeline markers */
 
   /* Snap/Join indicator colors */
-  --color-timeline-snap: #f97316; /* orange-500 - snap indicator */
-  --color-timeline-join: #fb923c; /* orange-400 - join indicator */
+  --color-timeline-snap: #2bb3e6; /* SigVid cyan - snap indicator */
+  --color-timeline-join: #38bdf8; /* sky-400 - join indicator */
 
   --color-video-preview-background: oklch(0.1914 0 58);
 }
@@ -285,7 +285,7 @@ body.timeline-external-media-drag [data-transition-id] * {
   );
 }
 
-/* Shape clip gradient background - subtle orange tint */
+/* Shape clip gradient background - subtle cyan tint */
 .bg-shape-gradient {
   background: linear-gradient(
     to bottom,

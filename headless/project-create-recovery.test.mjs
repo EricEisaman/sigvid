@@ -9,7 +9,7 @@ import { createProjectResource } from './lib/lifecycle-store.mjs'
 import { recoverDeterministicProjectCreate } from './serve.mjs'
 
 const workspace = (t) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'freecut-project-recovery-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sigvid-project-recovery-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   return root
 }
@@ -18,7 +18,7 @@ const requestHash = (bytes) => crypto.createHash('sha256').update(bytes).digest(
 const keyHash = (key) => crypto.createHash('sha256').update(key).digest('hex')
 
 function writePending(root, key, raw) {
-  const directory = path.join(root, '.freecut-headless', 'idempotency')
+  const directory = path.join(root, '.sigvid-headless', 'idempotency')
   fs.mkdirSync(directory, { recursive: true })
   const file = path.join(directory, `${keyHash(key)}.json`)
   fs.writeFileSync(

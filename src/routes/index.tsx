@@ -16,10 +16,8 @@ import {
   Palette,
   WandSparkles,
 } from 'lucide-react'
-import { FreeCutLogo } from '@/components/brand/freecut-logo'
-import { DiscordIcon } from '@/components/brand/discord-icon'
+import { SigVidLogo } from '@/components/brand/sigvid-logo'
 import { Button } from '@/components/ui/button'
-import { DISCORD_INVITE_URL } from '@/config/community'
 import {
   isGitHubStarsCacheFresh,
   readGitHubStarsCache,
@@ -208,7 +206,7 @@ function LandingPage() {
 
         <div className="relative z-10 flex flex-col items-center text-center animate-fade-in">
           <div className="mb-6 flex items-center gap-3">
-            <FreeCutLogo size="lg" />
+            <SigVidLogo size="lg" />
             <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-medium text-primary">
               {t('projects.landing.beta')}
             </span>
@@ -252,15 +250,8 @@ function LandingPage() {
             </Button>
 
             <Button asChild variant="outline" size="lg" className="gap-2">
-              <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
-                <DiscordIcon className="h-4 w-4" />
-                Join Discord
-              </a>
-            </Button>
-
-            <Button asChild variant="outline" size="lg" className="gap-2">
               <a
-                href="https://github.com/walterlow/freecut"
+                href="https://github.com/EricEisaman/sigvid"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -408,15 +399,8 @@ function LandingPage() {
             </Button>
 
             <Button asChild variant="outline" size="lg" className="gap-2">
-              <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
-                <DiscordIcon className="h-4 w-4" />
-                Join Discord
-              </a>
-            </Button>
-
-            <Button asChild variant="outline" size="lg" className="gap-2">
               <a
-                href="https://github.com/walterlow/freecut"
+                href="https://github.com/EricEisaman/sigvid"
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -1,4 +1,4 @@
-// FreeCut headless render service.
+// SigVid headless render service.
 //
 // Launches one warm headless Chrome + harness over a workspace and exposes a
 // small HTTP API, so renders/edits avoid the per-call browser cold start.
@@ -128,12 +128,12 @@ const SERVE_OPTIONS = new Set([
 export function resolveHost(args = {}, env = process.env) {
   const host = Object.prototype.hasOwnProperty.call(args, 'host')
     ? args.host
-    : Object.prototype.hasOwnProperty.call(env, 'FREECUT_HOST')
-      ? env.FREECUT_HOST
+    : Object.prototype.hasOwnProperty.call(env, 'SIGVID_HOST')
+      ? env.SIGVID_HOST
       : '127.0.0.1'
 
   if (typeof host !== 'string' || host.trim() === '') {
-    throw new Error('Host must be a non-empty string (--host or FREECUT_HOST)')
+    throw new Error('Host must be a non-empty string (--host or SIGVID_HOST)')
   }
   return host.trim()
 }
@@ -284,7 +284,7 @@ async function main() {
   })
   serviceStatus.ready()
 
-  const tmpDir = path.join(os.tmpdir(), 'freecut-serve')
+  const tmpDir = path.join(os.tmpdir(), 'sigvid-serve')
   fs.mkdirSync(tmpDir, { recursive: true })
   let counter = 0
 
@@ -311,7 +311,7 @@ async function main() {
       const media = collectAddClipMedia(workspace, recipe.operations)
       try {
         const result = await session.page.evaluate(
-          (payload) => window.freecut.editProject(payload),
+          (payload) => window.sigvid.editProject(payload),
           { project: projectForEngine(project), ops: recipe.operations, media },
         )
         return result.project
@@ -488,7 +488,7 @@ async function main() {
       // Header values must be ASCII; sanitize defensively so a warning never
       // turns a successful render into a 500.
       ...(summary.warnings?.length
-        ? { 'X-Freecut-Warnings': warningsHeaderValue(summary.warnings) }
+        ? { 'X-SigVid-Warnings': warningsHeaderValue(summary.warnings) }
         : {}),
     })
     const stream = fs.createReadStream(summary.outputPath)
@@ -506,7 +506,7 @@ async function main() {
     const media = collectAddClipMedia(workspace, ops)
     const result = await queue.enqueue(
       () =>
-        session.page.evaluate((payload) => window.freecut.editProject(payload), {
+        session.page.evaluate((payload) => window.sigvid.editProject(payload), {
           project,
           ops,
           media,
@@ -518,7 +518,7 @@ async function main() {
 
   const browserNormalize = (project) =>
     queue.enqueue(
-      () => session.page.evaluate((value) => window.freecut.normalizeProject(value), project),
+      () => session.page.evaluate((value) => window.sigvid.normalizeProject(value), project),
       { timeoutMs: editTimeoutMs, kind: 'project-normalize' },
     )
 
@@ -561,7 +561,7 @@ async function main() {
     const route = '/v1/projects'
     const execute = async () => {
       const project = await queue.enqueue(
-        () => session.page.evaluate((value) => window.freecut.createProject(value), body),
+        () => session.page.evaluate((value) => window.sigvid.createProject(value), body),
         { timeoutMs: editTimeoutMs, kind: 'project-create' },
       )
       const resource = await createProjectResource(workspace, project)
@@ -630,7 +630,7 @@ async function main() {
       const media = collectAddClipMedia(workspace, body.ops)
       const result = await queue.enqueue(
         () =>
-          session.page.evaluate((payload) => window.freecut.editProject(payload), {
+          session.page.evaluate((payload) => window.sigvid.editProject(payload), {
             project: projectForEngine(current.project),
             ops: body.ops,
             media,
@@ -690,7 +690,7 @@ async function main() {
     if (!source) throw new HttpError(422, 'MISSING_MEDIA', 'Media source file is missing')
     const probe = await queue.enqueue(
       () =>
-        session.page.evaluate((payload) => window.freecut.probeMedia(payload), {
+        session.page.evaluate((payload) => window.sigvid.probeMedia(payload), {
           url: mediaUrlOf(id),
           fileName: path.basename(source),
           mimeType: current.metadata.mimeType,
@@ -733,7 +733,7 @@ async function main() {
         probe: (staged) =>
           queue.enqueue(
             () =>
-              session.page.evaluate((payload) => window.freecut.probeMedia(payload), {
+              session.page.evaluate((payload) => window.sigvid.probeMedia(payload), {
                 url: mediaUrlOf(staged.id),
                 fileName: staged.fileName,
                 mimeType: staged.mimeType,
@@ -779,7 +779,7 @@ async function main() {
       async () => {
         const downloadPromise = session.page.waitForEvent('download', { timeout: 5 * 60_000 })
         downloadPromise.catch(() => {})
-        const s = await session.page.evaluate((payload) => window.freecut.renderFrame(payload), {
+        const s = await session.page.evaluate((payload) => window.sigvid.renderFrame(payload), {
           project,
           media,
           frame: body.frame,
@@ -805,8 +805,8 @@ async function main() {
       'Content-Type': mime,
       'Content-Length': fs.statSync(outPath).size,
       'Content-Disposition': `attachment; filename="${path.basename(outPath)}"`,
-      'X-Freecut-Frame': String(summary.frame),
-      ...(missing.length ? { 'X-Freecut-Missing-Media': asciiHeader(missing) } : {}),
+      'X-SigVid-Frame': String(summary.frame),
+      ...(missing.length ? { 'X-SigVid-Missing-Media': asciiHeader(missing) } : {}),
     })
     const stream = fs.createReadStream(outPath)
     stream.pipe(res)
@@ -825,7 +825,7 @@ async function main() {
     const { media } = resolveProjectMedia(workspace, project, mediaUrlOf, null)
     const layout = await queue.enqueue(
       () =>
-        session.page.evaluate((payload) => window.freecut.dumpLayout(payload), {
+        session.page.evaluate((payload) => window.sigvid.dumpLayout(payload), {
           project,
           media,
           frame: body.frame,
@@ -1048,7 +1048,7 @@ async function main() {
   // The default remains loopback-only because the render service has no auth.
   // Network exposure must be an explicit CLI/environment configuration choice.
   await new Promise((resolve) => server.listen(port, host, resolve))
-  console.log(`FreeCut render service on http://${host}:${port}  (workspace: ${workspace})`)
+  console.log(`SigVid render service on http://${host}:${port}  (workspace: ${workspace})`)
   console.log(
     `  GET /health  GET /capabilities  GET /projects  POST /render  POST /edit  POST /frame  POST /layout`,
   )

@@ -1,13 +1,13 @@
 {
-  "name": "FreeCut",
-  "short_name": "FreeCut",
+  "name": "SigVid",
+  "short_name": "SigVid",
   "id": "/",
   "description": "A browser-based video editor.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#111827",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
   "orientation": "any",
   "categories": ["video", "productivity", "utilities"],
   "icons": [
@@ -36,7 +36,7 @@
       "sizes": "2048x1536",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "FreeCut video editor timeline"
+      "label": "SigVid video editor timeline"
     }
   ]
 }

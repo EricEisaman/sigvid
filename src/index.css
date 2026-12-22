@@ -40,7 +40,7 @@ body.canvas-translate-cursor-not-allowed * {
     --popover-foreground: oklch(0.92 0 0);
 
     /* Primary - Orange accent (playback, active states) */
-    --primary: oklch(0.68 0.19 45); /* #FF8C3A - Vibrant orange */
+    --primary: oklch(0.72 0.13 228); /* #2BB3E6 - SigVid cyan */
     --primary-foreground: oklch(0.12 0 0); /* Dark text on primary */
 
     /* Secondary - Subtle panel variation */
@@ -62,7 +62,7 @@ body.canvas-translate-cursor-not-allowed * {
     /* Borders - Subtle separators */
     --border: oklch(0.25 0 0); /* #404040 - Borders */
     --input: oklch(0.24 0 0); /* #3d3d3d - Input borders */
-    --ring: oklch(0.68 0.19 45); /* Orange focus ring */
+    --ring: oklch(0.72 0.13 228); /* Cyan focus ring */
 
     /* Panel system - Layered depth */
     --panel-bg: oklch(0.18 0 0); /* #2e2e2e - Panels */
@@ -72,12 +72,12 @@ body.canvas-translate-cursor-not-allowed * {
     /* Sidebar */
     --sidebar: oklch(0.18 0 0);
     --sidebar-foreground: oklch(0.92 0 0);
-    --sidebar-primary: oklch(0.68 0.19 45);
+    --sidebar-primary: oklch(0.72 0.13 228);
     --sidebar-primary-foreground: oklch(0.12 0 0);
     --sidebar-accent: oklch(0.22 0 0);
     --sidebar-accent-foreground: oklch(0.92 0 0);
     --sidebar-border: oklch(0.25 0 0);
-    --sidebar-ring: oklch(0.68 0.19 45);
+    --sidebar-ring: oklch(0.72 0.13 228);
 
     --radius: 0.5rem;
   }

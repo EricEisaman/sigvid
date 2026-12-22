@@ -1,31 +1,33 @@
-# FreeCut
+# SigVid
 
-**[freecut.net](http://freecut.net/)**
+**[ericeisaman.github.io/sigvid](https://ericeisaman.github.io/sigvid/)**
 
 **Edit videos. In your browser.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-Join%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/aQtQ7NyUBd)
 
-![FreeCut editor workspace](./public/assets/landing/main.png)
+![SigVid editor workspace](./public/assets/landing/main.png)
 
-FreeCut is a browser-based, multi-track video editor. No install, no uploads:
+SigVid is a browser-based, multi-track video editor. No install, no uploads:
 projects and media stay local, while editing, preview, analysis, transcription,
 AI generation, and export run in the browser through WebGPU, WebCodecs, Web
 Workers, OPFS, and the File System Access API.
 
-FreeCut writes projects, linked media metadata, thumbnails, waveforms, generated
+SigVid writes projects, linked media metadata, thumbnails, waveforms, generated
 AI assets, transcripts, scene cuts, and caches as plain files inside a workspace
 folder you choose on disk.
 
 ## User Guide
 
-New to FreeCut? Start with the [user guide](https://freecut.net/docs).
+New to SigVid? Start with the [user guide](https://ericeisaman.github.io/sigvid/docs).
 
 ## Community
 
-Join the [FreeCut Discord](https://discord.gg/aQtQ7NyUBd) to share edits,
-request features, report bugs, and give feedback on browser-based editing workflows.
+Share edits, request features, report bugs, and give feedback through
+[GitHub Discussions](https://github.com/EricEisaman/sigvid/discussions) and
+[issues](https://github.com/EricEisaman/sigvid/issues).
+
+SigVid is a fork of [FreeCut](https://github.com/walterlow/freecut) by walterlow.
 
 ## Screenshots
 
@@ -33,31 +35,31 @@ request features, report bugs, and give feedback on browser-based editing workfl
   <tr>
     <td width="50%">
       <strong>Timeline</strong><br />
-      <img src="./public/assets/landing/timeline.png" alt="FreeCut multi-track timeline" width="100%" />
+      <img src="./public/assets/landing/timeline.png" alt="SigVid multi-track timeline" width="100%" />
     </td>
     <td width="50%">
       <strong>Keyframes</strong><br />
-      <img src="./public/assets/landing/dopesheet.png" alt="FreeCut dopesheet keyframe editor" width="100%" />
+      <img src="./public/assets/landing/dopesheet.png" alt="SigVid dopesheet keyframe editor" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="50%">
       <strong>Semantic scene search</strong><br />
-      <img src="./public/assets/landing/semantic.png" alt="FreeCut semantic scene browser" width="100%" />
+      <img src="./public/assets/landing/semantic.png" alt="SigVid semantic scene browser" width="100%" />
     </td>
     <td width="50%">
       <strong>Export</strong><br />
-      <img src="./public/assets/landing/export.png" alt="FreeCut export dialog" width="100%" />
+      <img src="./public/assets/landing/export.png" alt="SigVid export dialog" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="50%">
       <strong>Audio EQ</strong><br />
-      <img src="./public/assets/landing/eq.png" alt="FreeCut audio EQ controls" width="100%" />
+      <img src="./public/assets/landing/eq.png" alt="SigVid audio EQ controls" width="100%" />
     </td>
     <td width="50%">
       <strong>Hotkeys</strong><br />
-      <img src="./public/assets/landing/hotkeys.png" alt="FreeCut hotkey editor" width="100%" />
+      <img src="./public/assets/landing/hotkeys.png" alt="SigVid hotkey editor" width="100%" />
     </td>
   </tr>
 </table>
@@ -78,7 +80,7 @@ request features, report bugs, and give feedback on browser-based editing workfl
 ### Preview & Playback
 
 - Real-time preview with transform, crop, corner-pin, mask, and group gizmos
-- Frame-accurate playback through FreeCut's custom `Clock` and composition runtime
+- Frame-accurate playback through SigVid's custom `Clock` and composition runtime
 - Fast scrub overlays, decoder prewarming, adaptive preview quality, and source warming
 - Two-up and four-up edit panels for ripple, rolling, slip, and slide operations
 - GPU color scopes: waveform, vectorscope, and histogram
@@ -162,8 +164,8 @@ Runs on-device in the browser — nothing is uploaded.
 **Prerequisites:** Node.js 22+ recommended, npm 11+, and a modern Chromium browser.
 
 ```bash
-git clone https://github.com/walterlow/freecut.git
-cd freecut
+git clone https://github.com/EricEisaman/sigvid.git
+cd sigvid
 npm install
 npm run dev
 ```
@@ -181,7 +183,7 @@ Open [http://localhost:5173](http://localhost:5173) in Chrome, Edge, Brave, or A
 
 ## Browser Support
 
-Chrome or Edge 113+ is recommended. FreeCut depends on WebGPU, WebCodecs, OPFS,
+Chrome or Edge 113+ is recommended. SigVid depends on WebGPU, WebCodecs, OPFS,
 and the File System Access API, so a modern Chromium browser is required for the
 full workflow.
 
@@ -271,17 +273,17 @@ layer.
 
 ## Contributing
 
-FreeCut welcomes contributions that match the current priorities.
+SigVid welcomes contributions that match the current priorities.
 
 Current development priorities, in order:
 
-1. Bug fixes across FreeCut.
+1. Bug fixes across SigVid.
 2. Performance improvements for the live editor and playback, plus faster exports.
 3. New features that have been discussed first.
 
-- **Report bugs:** [open an issue](https://github.com/walterlow/freecut/issues/new?template=bug_report.yml) with reproducible steps, your browser version, and screenshots or recordings
+- **Report bugs:** [open an issue](https://github.com/EricEisaman/sigvid/issues/new?template=bug_report.yml) with reproducible steps, your browser version, and screenshots or recordings
 - **Report performance problems:** include the editing or export workflow, source media details, project size, and when the slowdown begins
-- **Discuss feature ideas:** join the [FreeCut Discord](https://discord.gg/aQtQ7NyUBd) or [start a GitHub Discussion](https://github.com/walterlow/freecut/discussions) before implementation. New features may be considered, but bug fixes and performance work take priority
+- **Discuss feature ideas:** [start a GitHub Discussion](https://github.com/EricEisaman/sigvid/discussions) before implementation. New features may be considered, but bug fixes and performance work take priority
 
 ## License
 

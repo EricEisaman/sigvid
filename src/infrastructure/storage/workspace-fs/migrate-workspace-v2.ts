@@ -25,6 +25,7 @@
 
 import { createLogger } from '@/shared/logging/logger'
 import {
+  LEGACY_MARKER_FILENAME,
   MARKER_FILENAME,
   MEDIA_DIR,
   PROJECTS_DIR,
@@ -94,7 +95,9 @@ export async function migrateWorkspaceV2(
     durationMs: 0,
   }
 
-  const marker = await readJson<WorkspaceMarker>(root, [MARKER_FILENAME])
+  const marker =
+    (await readJson<WorkspaceMarker>(root, [MARKER_FILENAME])) ??
+    (await readJson<WorkspaceMarker>(root, [LEGACY_MARKER_FILENAME]))
   if (!marker) {
     // Fresh workspace — bootstrap will write a v2 marker.
     report.durationMs = performance.now() - start

@@ -61,9 +61,9 @@ export function App() {
 
   useEffect(() => {
     const show = () => setShowToaster(true)
-    window.addEventListener('freecut:ensure-toaster', show)
+    window.addEventListener('sigvid:ensure-toaster', show)
     return () => {
-      window.removeEventListener('freecut:ensure-toaster', show)
+      window.removeEventListener('sigvid:ensure-toaster', show)
     }
   }, [])
 

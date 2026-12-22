@@ -30,7 +30,7 @@ interface PlayheadMarksProps {
 }
 
 /**
- * Shared visual marks for a timeline playhead: a vertical accent-orange line
+ * Shared visual marks for a timeline playhead: a vertical accent-cyan line
  * (the `--color-timeline-playhead` token) with an optional flag handle, optional
  * pointer, and a soft glow.
  *

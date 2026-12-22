@@ -30,7 +30,7 @@ export function GroupCurvesButton({
       className={cn(
         MINI_ICON_BUTTON_CLASS,
         'self-center text-muted-foreground hover:text-foreground',
-        curveVisible ? 'text-orange-500 hover:text-orange-400' : 'opacity-30 hover:opacity-60',
+        curveVisible ? 'text-sky-500 hover:text-sky-400' : 'opacity-30 hover:opacity-60',
       )}
       onClick={(event) => {
         event.stopPropagation()

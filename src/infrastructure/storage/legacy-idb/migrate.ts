@@ -20,7 +20,10 @@
 import { createLogger, createOperationId } from '@/shared/logging/logger'
 import { requireWorkspaceRoot } from '@/infrastructure/storage/workspace-fs/root'
 import { readJson, writeJsonAtomic } from '@/infrastructure/storage/workspace-fs/fs-primitives'
-import { MARKER_FILENAME } from '@/infrastructure/storage/workspace-fs/paths'
+import {
+  LEGACY_MARKER_FILENAME,
+  MARKER_FILENAME,
+} from '@/infrastructure/storage/workspace-fs/paths'
 import type { WorkspaceMarker } from '@/infrastructure/storage/workspace-fs/bootstrap'
 import type { Project } from '@/types/project'
 import type {
@@ -132,7 +135,7 @@ export async function hasLegacyData(): Promise<boolean> {
 }
 
 /**
- * Migration marker read from `.freecut-workspace.json`.
+ * Migration marker read from `.sigvid-workspace.json`.
  * Presence of `migratedFromLegacyAt` indicates migration has run.
  */
 export async function getMigrationStatus(): Promise<{
@@ -141,7 +144,9 @@ export async function getMigrationStatus(): Promise<{
 }> {
   try {
     const root = requireWorkspaceRoot()
-    const marker = await readJson<WorkspaceMarker>(root, [MARKER_FILENAME])
+    const marker =
+      (await readJson<WorkspaceMarker>(root, [MARKER_FILENAME])) ??
+      (await readJson<WorkspaceMarker>(root, [LEGACY_MARKER_FILENAME]))
     if (!marker?.migratedFromLegacyAt) return { migrated: false }
     return { migrated: true, at: marker.migratedFromLegacyAt }
   } catch {
@@ -151,7 +156,9 @@ export async function getMigrationStatus(): Promise<{
 
 async function markMigrated(): Promise<void> {
   const root = requireWorkspaceRoot()
-  const existing = await readJson<WorkspaceMarker>(root, [MARKER_FILENAME])
+  const existing =
+    (await readJson<WorkspaceMarker>(root, [MARKER_FILENAME])) ??
+    (await readJson<WorkspaceMarker>(root, [LEGACY_MARKER_FILENAME]))
   const updated: WorkspaceMarker = {
     schemaVersion: existing?.schemaVersion ?? '1.0',
     createdAt: existing?.createdAt ?? Date.now(),
@@ -160,10 +167,11 @@ async function markMigrated(): Promise<void> {
   await writeJsonAtomic(root, [MARKER_FILENAME], updated)
 }
 
-/** Marker file kept alongside `.freecut-workspace.json` when migration had
+/** Marker file kept alongside `.sigvid-workspace.json` when migration had
  *  per-store errors. Its presence drives a "retry failed items" UI. Cleared
  *  by a successful re-run. */
-const MIGRATION_ERRORS_FILENAME = '.freecut-migration-errors.json'
+const MIGRATION_ERRORS_FILENAME = '.sigvid-migration-errors.json'
+const LEGACY_MIGRATION_ERRORS_FILENAME = '.freecut-migration-errors.json'
 
 interface PersistedMigrationErrors {
   recordedAt: number
@@ -177,6 +185,7 @@ async function writeMigrationErrors(errors: MigrationReport['errors']): Promise<
     try {
       const { removeEntry } = await import('@/infrastructure/storage/workspace-fs/fs-primitives')
       await removeEntry(root, [MIGRATION_ERRORS_FILENAME])
+      await removeEntry(root, [LEGACY_MIGRATION_ERRORS_FILENAME])
     } catch {
       // Best-effort cleanup.
     }
@@ -197,7 +206,9 @@ async function writeMigrationErrors(errors: MigrationReport['errors']): Promise<
 export async function getMigrationErrors(): Promise<MigrationReport['errors']> {
   try {
     const root = requireWorkspaceRoot()
-    const payload = await readJson<PersistedMigrationErrors>(root, [MIGRATION_ERRORS_FILENAME])
+    const payload =
+      (await readJson<PersistedMigrationErrors>(root, [MIGRATION_ERRORS_FILENAME])) ??
+      (await readJson<PersistedMigrationErrors>(root, [LEGACY_MIGRATION_ERRORS_FILENAME]))
     return payload?.errors ?? []
   } catch {
     return []

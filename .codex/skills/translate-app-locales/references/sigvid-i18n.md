@@ -1,6 +1,6 @@
-# FreeCut i18n Checklist
+# SigVid i18n Checklist
 
-Use this reference when working in the FreeCut repo.
+Use this reference when working in the SigVid repo.
 
 ## Files
 

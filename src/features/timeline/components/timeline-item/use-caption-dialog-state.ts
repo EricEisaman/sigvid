@@ -130,7 +130,7 @@ export function useCaptionDialogState({
         if (!granted) {
           mediaStore.showNotification?.({
             type: 'error',
-            message: `FreeCut needs permission to read "${mediaForItem.fileName}" before extracting subtitles.`,
+            message: `SigVid needs permission to read "${mediaForItem.fileName}" before extracting subtitles.`,
           })
           return
         }
@@ -143,7 +143,7 @@ export function useCaptionDialogState({
       if (!blob) {
         mediaStore.showNotification?.({
           type: 'error',
-          message: `FreeCut could not load "${mediaForItem.fileName}".`,
+          message: `SigVid could not load "${mediaForItem.fileName}".`,
         })
         return
       }

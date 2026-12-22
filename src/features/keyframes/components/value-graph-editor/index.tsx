@@ -430,8 +430,7 @@ const ValueGraphEditorBase = memo(function ValueGraphEditorBase({
   }> => {
     if (
       !proceduralPreview ||
-      (proceduralPreview.modifiers.length === 0 &&
-        (proceduralPreview.layers?.length ?? 0) === 0)
+      (proceduralPreview.modifiers.length === 0 && (proceduralPreview.layers?.length ?? 0) === 0)
     )
       return []
     const { graphLeft, graphTop, graphWidth, graphHeight, frameRange } = getGraphDimensions(
@@ -1389,7 +1388,7 @@ const ValueGraphEditorBase = memo(function ValueGraphEditorBase({
                   y1={draggingPoint.y}
                   x2={graphRight}
                   y2={draggingPoint.y}
-                  stroke="#f97316"
+                  stroke="#2bb3e6"
                   strokeWidth={1.5}
                   strokeDasharray="6 3"
                   opacity={0.8}
@@ -1402,7 +1401,7 @@ const ValueGraphEditorBase = memo(function ValueGraphEditorBase({
                   y1={graphTop}
                   x2={draggingPoint.x}
                   y2={graphBottom}
-                  stroke="#f97316"
+                  stroke="#2bb3e6"
                   strokeWidth={1.5}
                   strokeDasharray="6 3"
                   opacity={0.8}

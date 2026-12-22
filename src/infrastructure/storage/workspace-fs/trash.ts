@@ -2,7 +2,7 @@
  * Soft-delete ("trash") for projects.
  *
  * A soft-deleted project keeps its directory intact under `projects/{id}/`
- * with an added marker file `.freecut-trashed.json`. The marker is the
+ * with an added marker file `.sigvid-trashed.json`. The marker is the
  * source of truth: its presence hides the project from the projects list
  * and from the workspace index. Its absence restores visibility.
  *
@@ -12,7 +12,7 @@
  *     that can leave half-moved trees on crash.
  *   - Atomic state change (marker exists or doesn't) via `writeJsonAtomic`.
  *   - Browsing the workspace externally makes the trashed state visible
- *     as a file named `.freecut-trashed.json` — self-explanatory to any
+ *     as a file named `.sigvid-trashed.json` — self-explanatory to any
  *     agent or human poking around.
  *
  * Permanent deletion is not done here. Callers (typically
@@ -35,7 +35,12 @@ import {
   writeJsonAtomic,
   WorkspaceFileCorruptError,
 } from './fs-primitives'
-import { PROJECTS_DIR, projectJsonPath, projectTrashedMarkerPath } from './paths'
+import {
+  PROJECTS_DIR,
+  legacyProjectTrashedMarkerPath,
+  projectJsonPath,
+  projectTrashedMarkerPath,
+} from './paths'
 import { writeWorkspaceIndex, type WorkspaceIndexEntry } from './workspace-index'
 import { withKeyLock } from './with-key-lock'
 
@@ -68,11 +73,17 @@ async function readMarker(
   root: FileSystemDirectoryHandle,
   id: string,
 ): Promise<TrashMarker | null> {
-  return readJson<TrashMarker>(root, projectTrashedMarkerPath(id))
+  return (
+    (await readJson<TrashMarker>(root, projectTrashedMarkerPath(id))) ??
+    readJson<TrashMarker>(root, legacyProjectTrashedMarkerPath(id))
+  )
 }
 
 async function markerExists(root: FileSystemDirectoryHandle, id: string): Promise<boolean> {
-  return exists(root, projectTrashedMarkerPath(id))
+  return (
+    (await exists(root, projectTrashedMarkerPath(id))) ||
+    exists(root, legacyProjectTrashedMarkerPath(id))
+  )
 }
 
 /**
@@ -158,7 +169,12 @@ export async function restoreProject(id: string): Promise<void> {
   }
 
   const { removeEntry } = await import('./fs-primitives')
-  await removeEntry(root, projectTrashedMarkerPath(id))
+  if (await exists(root, projectTrashedMarkerPath(id))) {
+    await removeEntry(root, projectTrashedMarkerPath(id))
+  }
+  if (await exists(root, legacyProjectTrashedMarkerPath(id))) {
+    await removeEntry(root, legacyProjectTrashedMarkerPath(id))
+  }
   await withKeyLock(INDEX_LOCK_KEY, () => rebuildAndWriteIndex(root))
   logger.info(`Restored project ${id}`)
 }

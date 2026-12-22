@@ -349,10 +349,7 @@ function resolvePreviewGpuEffectFallback(params: {
   return useHeldFrame ? params.heldFrame!.canvas : null
 }
 
-type PreviewGpuEffectFastPathRecorder = (
-  reason: string,
-  details?: Record<string, unknown>,
-) => void
+type PreviewGpuEffectFastPathRecorder = (reason: string, details?: Record<string, unknown>) => void
 
 /**
  * `true` when this call may take the DOM-video fast path: a preview frame of a
@@ -526,15 +523,15 @@ export function renderPreviewVideoGpuEffectsToCanvas(
     if (!import.meta.env.DEV) return
     if (typeof window === 'undefined') return
     const debugWindow = window as Window & {
-      __FREECUT_GPU_EFFECT_FAST_PATH__?: {
+      __SIGVID_GPU_EFFECT_FAST_PATH__?: {
         hits: number
         skips: Record<string, number>
         last: Record<string, unknown> | null
       }
     }
     const stats =
-      debugWindow.__FREECUT_GPU_EFFECT_FAST_PATH__ ??
-      (debugWindow.__FREECUT_GPU_EFFECT_FAST_PATH__ = {
+      debugWindow.__SIGVID_GPU_EFFECT_FAST_PATH__ ??
+      (debugWindow.__SIGVID_GPU_EFFECT_FAST_PATH__ = {
         hits: 0,
         skips: {},
         last: null,
@@ -555,13 +552,7 @@ export function renderPreviewVideoGpuEffectsToCanvas(
 
   const frameCache = getPreviewGpuEffectFrameCache(rctx)
   const heldFrame = getFreshPreviewGpuEffectFrame(rctx, item.id, frame)
-  const videoFrame = resolvePreviewGpuEffectVideoFrame(
-    item,
-    frame,
-    rctx,
-    heldFrame,
-    recordFastPath,
-  )
+  const videoFrame = resolvePreviewGpuEffectVideoFrame(item, frame, rctx, heldFrame, recordFastPath)
   if (!videoFrame.draws) return videoFrame.canvas
   const { video, sourceTime } = videoFrame
 
@@ -1881,5 +1872,5 @@ export function shouldLogTransitionGpuDiagnostics(): boolean {
     return true
   }
   if (typeof localStorage === 'undefined') return false
-  return localStorage.getItem('freecut.debugGpuTransitions') === '1'
+  return localStorage.getItem('sigvid.debugGpuTransitions') === '1'
 }

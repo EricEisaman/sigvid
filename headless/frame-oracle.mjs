@@ -111,7 +111,7 @@ const SOURCE_SECONDS = 1.2
 const SOURCE_FRAMES = Math.round(SOURCE_SECONDS * FPS) // 30
 
 /**
- * FreeCut z-order: render tasks are built highest-order-first and composited in
+ * SigVid z-order: render tasks are built highest-order-first and composited in
  * that array order, so the LOWEST `order` is drawn last and ends up ON TOP
  * (order 0 = top track). A mask on order N clips every track with order > N,
  * i.e. every track below it.
@@ -318,10 +318,10 @@ async function main() {
   if (!fs.existsSync(path.join(ROOT, 'dist', 'headless.html'))) {
     throw new Error('dist/headless.html is missing; run `npm run build` first')
   }
-  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'freecut-frame-oracle-'))
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'sigvid-frame-oracle-'))
   const sources = path.join(workspace, 'sources')
   fs.mkdirSync(sources)
-  fs.writeFileSync(path.join(workspace, '.freecut-workspace.json'), '{"schemaVersion":"2.0","createdAt":1}\n')
+  fs.writeFileSync(path.join(workspace, '.sigvid-workspace.json'), '{"schemaVersion":"2.0","createdAt":1}\n')
   const port = await freePort()
   const base = `http://127.0.0.1:${port}`
   log(`workspace ${workspace}`)
