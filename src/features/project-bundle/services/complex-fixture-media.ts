@@ -16,18 +16,21 @@ interface MediaAssignment {
   transform?: ItemTransform
 }
 
-const TRACK_PRESENTATION: Array<{
-  name: string
-  kind: 'video' | 'audio'
-  height: number
-  color: string
-}> = [
-  { name: 'Main Video', kind: 'video', height: 72, color: '#2bb3e6' },
-  { name: 'Overlay Video', kind: 'video', height: 64, color: '#e879f9' },
-  { name: 'Graphics', kind: 'video', height: 56, color: '#a78bfa' },
-  { name: 'Music', kind: 'audio', height: 48, color: '#34d399' },
-  { name: 'Guide Audio', kind: 'audio', height: 48, color: '#f59e0b' },
-]
+const TRACK_PRESENTATION: Record<
+  string,
+  {
+    order: number
+    kind: 'video' | 'audio'
+    height: number
+    color: string
+  }
+> = {
+  Graphics: { order: 0, kind: 'video', height: 56, color: '#a78bfa' },
+  'Overlay Video': { order: 1, kind: 'video', height: 64, color: '#e879f9' },
+  'Main Video': { order: 2, kind: 'video', height: 72, color: '#2bb3e6' },
+  Music: { order: 3, kind: 'audio', height: 48, color: '#34d399' },
+  'Guide Audio': { order: 4, kind: 'audio', height: 48, color: '#f59e0b' },
+}
 
 const MARKER_PRESENTATION = [
   { label: 'Intro', color: '#2bb3e6' },
@@ -36,8 +39,8 @@ const MARKER_PRESENTATION = [
   { label: 'Outro', color: '#f59e0b' },
 ]
 
-function presentTrack(track: TimelineTrack, index: number): TimelineTrack {
-  const presentation = TRACK_PRESENTATION[index]
+function presentTrack(track: TimelineTrack): TimelineTrack {
+  const presentation = TRACK_PRESENTATION[track.name]
   if (!presentation) {
     return track
   }

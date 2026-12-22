@@ -534,48 +534,47 @@ function generateComplexProject(options: FixtureOptions = {}): Project {
   const duration = options.itemDuration || DEFAULT_OPTIONS.itemDuration
   const transitionDuration = 15
 
-  const tracks = [
-    createTrack(0, 'Main Video'),
-    createTrack(1, 'Overlay Video'),
-    createTrack(2, 'Graphics'),
-    createTrack(3, 'Music'),
-    createTrack(4, 'Guide Audio'),
-  ]
+  const graphicsTrack = createTrack(0, 'Graphics')
+  const overlayTrack = createTrack(1, 'Overlay Video')
+  const mainTrack = createTrack(2, 'Main Video')
+  const musicTrack = createTrack(3, 'Music')
+  const guideAudioTrack = createTrack(4, 'Guide Audio')
+  const tracks = [graphicsTrack, overlayTrack, mainTrack, musicTrack, guideAudioTrack]
 
   const items: ProjectTimeline['items'] = []
   const transitions: NonNullable<ProjectTimeline['transitions']> = []
   const keyframes: NonNullable<ProjectTimeline['keyframes']> = []
 
   // Main video track with transitions
-  const mainClip1 = createVideoItem(tracks[0]!.id, 0, duration, 'Generated Motion A')
+  const mainClip1 = createVideoItem(mainTrack.id, 0, duration, 'Generated Motion A')
   const mainClip2 = createVideoItem(
-    tracks[0]!.id,
+    mainTrack.id,
     duration - transitionDuration,
     duration,
     'Generated Motion B',
   )
   const mainClip3 = createVideoItem(
-    tracks[0]!.id,
+    mainTrack.id,
     (duration - transitionDuration) * 2,
     duration,
     'Generated Motion C',
   )
   items.push(mainClip1, mainClip2, mainClip3)
   transitions.push(
-    createTransition(mainClip1.id, mainClip2.id, tracks[0]!.id, transitionDuration),
-    createTransition(mainClip2.id, mainClip3.id, tracks[0]!.id, transitionDuration),
+    createTransition(mainClip1.id, mainClip2.id, mainTrack.id, transitionDuration),
+    createTransition(mainClip2.id, mainClip3.id, mainTrack.id, transitionDuration),
   )
 
-  // B-Roll track
-  items.push(createVideoItem(tracks[1]!.id, 30, 60, 'Generated Overlay Motion 1'))
-  items.push(createVideoItem(tracks[1]!.id, duration + 15, 45, 'Generated Overlay Motion 2'))
-  items.push(createImageItem(tracks[1]!.id, duration * 2, 60, 'Generated Still Insert'))
+  // Overlay track
+  items.push(createVideoItem(overlayTrack.id, 30, 60, 'Generated Overlay Motion 1'))
+  items.push(createVideoItem(overlayTrack.id, duration + 15, 45, 'Generated Overlay Motion 2'))
+  items.push(createImageItem(overlayTrack.id, duration * 2, 60, 'Generated Still Insert'))
 
   // Graphics track
-  const titleText = createTextItem(tracks[2]!.id, 0, 90, 'SigVid Demo')
-  const lowerThird = createTextItem(tracks[2]!.id, 45, 75, 'Generated media, real timeline')
+  const titleText = createTextItem(graphicsTrack.id, 0, 90, 'SigVid Demo')
+  const lowerThird = createTextItem(graphicsTrack.id, 90, 75, 'Generated media, real timeline')
   items.push(titleText, lowerThird)
-  items.push(createShapeItem(tracks[2]!.id, duration * 2, 60, 'rectangle'))
+  items.push(createShapeItem(graphicsTrack.id, duration * 2, 60, 'rectangle'))
 
   // Keyframes for title
   keyframes.push(
@@ -594,16 +593,18 @@ function generateComplexProject(options: FixtureOptions = {}): Project {
   // Music track
   items.push(
     createAudioItem(
-      tracks[3]!.id,
+      musicTrack.id,
       0,
       duration * 3 - transitionDuration * 2,
       'Generated Synth Score',
     ),
   )
 
-  // Voice over track
-  items.push(createAudioItem(tracks[4]!.id, 60, duration - 30, 'Generated Guide Tone 1'))
-  items.push(createAudioItem(tracks[4]!.id, duration + 45, duration - 60, 'Generated Guide Tone 2'))
+  // Guide audio track
+  items.push(createAudioItem(guideAudioTrack.id, 60, duration - 30, 'Generated Guide Tone 1'))
+  items.push(
+    createAudioItem(guideAudioTrack.id, duration + 45, duration - 60, 'Generated Guide Tone 2'),
+  )
 
   project.timeline = {
     tracks,
