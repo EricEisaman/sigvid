@@ -99,4 +99,32 @@ describe('DomTextScrubOverlay', () => {
     expect(seekToMock).toHaveBeenCalledOnce()
     expect(seekToMock).toHaveBeenLastCalledWith(20)
   })
+
+  it('fully hides the idle overlay even though track layers force visibility visible', () => {
+    const props = {
+      playerRef: createRef<PlayerRef>(),
+      durationInFrames: 120,
+      fps: 30,
+      renderSize: { width: 1920, height: 1080 },
+      layoutSize: { width: 1280, height: 720 },
+      inputProps: {
+        fps: 30,
+        width: 1920,
+        height: 1080,
+        tracks: [],
+        transitions: [],
+        keyframes: [],
+      },
+    }
+    const { container, rerender } = render(<DomTextScrubOverlay {...props} visible={false} />)
+    const overlay = container.querySelector('[data-dom-text-scrub-overlay]') as HTMLElement
+
+    expect(overlay.style.visibility).toBe('hidden')
+    expect(overlay.style.opacity).toBe('0')
+
+    rerender(<DomTextScrubOverlay {...props} visible />)
+
+    expect(overlay.style.visibility).toBe('visible')
+    expect(overlay.style.opacity).toBe('1')
+  })
 })

@@ -98,6 +98,10 @@ export const DomTextScrubOverlay = memo(function DomTextScrubOverlay({
       style={{
         zIndex: 6,
         visibility: visible ? 'visible' : 'hidden',
+        // Track layers inside MainComposition set visibility: visible, which
+        // overrides this ancestor's hidden state. Opacity cannot be overridden
+        // by descendants, so it is what actually keeps the idle overlay hidden.
+        opacity: visible ? 1 : 0,
         contain: 'layout paint style',
       }}
     >
