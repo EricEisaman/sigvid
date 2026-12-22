@@ -142,10 +142,10 @@ const currentBuildAssetSignature = getBuildAssetSignature(document)
 let appShellUpdateCheckInFlight = false
 let appShellUpdateRecheckQueued = false
 async function checkForAppShellUpdate() {
-  // Coalesce overlapping checks — the interval, visibilitychange, and a burst of
-  // vite:preloadError events would otherwise fire several concurrent fetches of `/`.
+  // Coalesce overlapping checks: the interval, visibilitychange, and a burst of
+  // vite:preloadError events would otherwise fire several concurrent app-shell fetches.
   // Rather than drop the extras (which would lose the signal if the in-flight fetch
-  // transiently fails or gets a stale `/`), queue a single trailing re-check so a real
+  // transiently fails or gets a stale app shell), queue a single trailing re-check so a real
   // deploy is still caught after the current fetch settles instead of only at the next
   // interval/visibility event.
   if (appShellUpdateCheckInFlight) {
@@ -154,12 +154,15 @@ async function checkForAppShellUpdate() {
   }
   appShellUpdateCheckInFlight = true
   try {
-    const response = await fetch(`/?__sigvid_update_check=${Date.now()}`, {
-      cache: 'no-store',
-      headers: {
-        'Cache-Control': 'no-cache',
+    const response = await fetch(
+      `${import.meta.env.BASE_URL}?__sigvid_update_check=${Date.now()}`,
+      {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache',
+        },
       },
-    })
+    )
 
     if (!response.ok) {
       return
@@ -276,7 +279,7 @@ window.addEventListener('vite:preloadError', (event) => {
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
-      .register('/sw.js')
+      .register(`${import.meta.env.BASE_URL}sw.js`)
       .then((registration) => {
         watchForServiceWorkerUpdate(registration)
         registration.update().catch((error: unknown) => {

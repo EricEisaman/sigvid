@@ -40,56 +40,56 @@ const showcaseItems = [
     titleKey: 'projects.landing.showcase.timeline.title',
     descriptionKey: 'projects.landing.showcase.timeline.description',
     icon: Layers,
-    media: '/assets/landing/timeline.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/timeline.png`,
   },
   {
     id: 'keyframe',
     titleKey: 'projects.landing.showcase.keyframe.title',
     descriptionKey: 'projects.landing.showcase.keyframe.description',
     icon: Play,
-    media: '/assets/landing/dopesheet.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/dopesheet.png`,
   },
   {
     id: 'semantic',
     titleKey: 'projects.landing.showcase.semantic.title',
     descriptionKey: 'projects.landing.showcase.semantic.description',
     icon: Search,
-    media: '/assets/landing/semantic.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/semantic.png`,
   },
   {
     id: 'export',
     titleKey: 'projects.landing.showcase.export.title',
     descriptionKey: 'projects.landing.showcase.export.description',
     icon: Download,
-    media: '/assets/landing/export.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/export.png`,
   },
   {
     id: 'audioEq',
     titleKey: 'projects.landing.showcase.audioEq.title',
     descriptionKey: 'projects.landing.showcase.audioEq.description',
     icon: AudioLines,
-    media: '/assets/landing/eq.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/eq.png`,
   },
   {
     id: 'hotkeys',
     titleKey: 'projects.landing.showcase.hotkeys.title',
     descriptionKey: 'projects.landing.showcase.hotkeys.description',
     icon: Keyboard,
-    media: '/assets/landing/hotkeys.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/hotkeys.png`,
   },
   {
     id: 'motion',
     titleKey: 'projects.landing.showcase.motion.title',
     descriptionKey: 'projects.landing.showcase.motion.description',
     icon: WandSparkles,
-    media: '/assets/landing/motion.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/motion.png`,
   },
   {
     id: 'colorGrade',
     titleKey: 'projects.landing.showcase.colorGrade.title',
     descriptionKey: 'projects.landing.showcase.colorGrade.description',
     icon: Palette,
-    media: '/assets/landing/colorgrade.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/colorgrade.png`,
   },
 ]
 
@@ -329,9 +329,12 @@ function LandingPage() {
           >
             <div className="relative aspect-video w-full overflow-hidden bg-muted">
               <picture>
-                <source srcSet="/assets/landing/main.webp" type="image/webp" />
+                <source
+                  srcSet={`${import.meta.env.BASE_URL}assets/landing/main.webp`}
+                  type="image/webp"
+                />
                 <img
-                  src="/assets/landing/main.png"
+                  src={`${import.meta.env.BASE_URL}assets/landing/main.png`}
                   alt={t('projects.landing.demoPreviewAlt')}
                   loading="lazy"
                   decoding="async"

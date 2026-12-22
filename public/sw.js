@@ -5,16 +5,18 @@
 // is never registered (PROD-gated in main.tsx), so the unreplaced literal is harmless.
 const CACHE_VERSION = 'sigvid-app-shell-__SIGVID_BUILD_ID__'
 const APP_SHELL_URLS = [
-  '/',
-  '/index.html',
-  '/favicon.svg',
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png',
-]
+  './',
+  './index.html',
+  './favicon.svg',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+].map((path) => new URL(path, self.location.href).pathname)
+const INDEX_HTML_PATH = APP_SHELL_URLS[1]
 const CACHEABLE_DESTINATIONS = new Set(['document', 'script', 'style', 'font', 'image'])
-const EXCLUDED_PATH_PREFIXES = ['/moss-tts/']
+const EXCLUDED_PATH_PREFIXES = [new URL('./moss-tts/', self.location.href).pathname]
 const MAX_DYNAMIC_CACHE_ENTRIES = 160
 
 self.addEventListener('install', (event) => {
@@ -83,11 +85,11 @@ async function networkFirstWithOfflineFallback(request) {
   try {
     const response = await fetch(request)
     if (response.ok) {
-      cache.put('/index.html', response.clone())
+      cache.put(INDEX_HTML_PATH, response.clone())
     }
     return response
   } catch {
-    return (await cache.match('/index.html')) ?? Response.error()
+    return (await cache.match(INDEX_HTML_PATH)) ?? Response.error()
   }
 }
 

@@ -11,7 +11,7 @@ const logger = createLogger('MossTtsService')
 
 const HOST_SOURCE = 'sigvid-moss-tts-worker'
 const CLIENT_SOURCE = 'sigvid-moss-tts-client'
-const WORKER_PATH = '/moss-tts/moss_tts.worker.js'
+const WORKER_PATH = `${import.meta.env.BASE_URL}moss-tts/moss_tts.worker.js`
 const MODEL_KEY = 'nano-zh'
 const MODEL_LABEL = 'Multilingual Nano'
 const ESTIMATED_BYTES = 785_000_000

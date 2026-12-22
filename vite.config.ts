@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import process from 'node:process'
 
 // Stamps public/sw.js with the hashed entry-chunk filename at build time so the service
 // worker's CACHE_VERSION — and the sw.js bytes — change on every deploy. Without this the
@@ -55,8 +56,13 @@ const toolIgnorePatterns = [
   'scripts/**',
 ]
 
+// GitHub Pages serves this repo from /sigvid/; local and root deployments stay at /.
+const rawBasePath = process.env.VITE_BASE_PATH ?? '/'
+const basePath = rawBasePath.endsWith('/') ? rawBasePath : `${rawBasePath}/`
+
 // https://vite.dev/config/
 export default defineConfig({
+  base: basePath,
   lint: {
     ...oxlintConfig,
     ignorePatterns: toolIgnorePatterns,

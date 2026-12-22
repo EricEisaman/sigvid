@@ -31,17 +31,9 @@ import {
 } from '@/infrastructure/storage/handles-db'
 import { onPermissionLost, setWorkspaceRoot } from '@/infrastructure/storage/workspace-fs/root'
 import { createLogger } from '@/shared/logging/logger'
+import { isStorageProtectedPath } from './route-path'
 import { WorkspaceGateSplash } from './workspace-gate-splash'
 import { usePathname } from './use-pathname'
-
-/**
- * Routes that read/write the workspace and therefore need the gate to be
- * ready before their loaders run. Anything else renders freely without
- * waiting on storage initialization.
- */
-function isStorageProtectedPath(pathname: string): boolean {
-  return pathname.startsWith('/projects') || pathname.startsWith('/editor')
-}
 
 const logger = createLogger('WorkspaceGate')
 

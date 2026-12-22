@@ -243,7 +243,7 @@ export const Toolbar = memo(function Toolbar({
         {/* Utility */}
         <Button variant="outline" size="icon" className="h-7 w-7" asChild>
           <a
-            href="/docs"
+            href={`${import.meta.env.BASE_URL}docs`}
             target="_blank"
             rel="noopener noreferrer"
             data-tooltip="User Guide"
