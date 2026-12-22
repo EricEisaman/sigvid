@@ -425,7 +425,7 @@ function DebugPopover({ projectId }: { projectId: string }) {
       <PopoverContent
         align="end"
         sideOffset={8}
-        className="w-64 p-0 bg-zinc-900 border-zinc-700 text-zinc-100"
+        className="w-64 max-h-[calc(100dvh_-_4rem)] overflow-y-auto p-0 bg-zinc-900 border-zinc-700 text-zinc-100"
       >
         <ProjectDebugPanel projectId={projectId} />
       </PopoverContent>
