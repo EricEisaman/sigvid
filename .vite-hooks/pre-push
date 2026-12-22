@@ -11,8 +11,8 @@ vp run check:boundaries --silent
 echo "  [2/7] check:deps-contracts"
 vp run check:deps-contracts --silent
 
-echo "  [3/7] check:legacy-lib-imports"
-vp run check:legacy-lib-imports --silent
+echo "  [3/7] check:layer-boundaries"
+vp run check:layer-boundaries --silent
 
 echo "  [4/7] check:deps-wrapper-health"
 vp run check:deps-wrapper-health --silent
